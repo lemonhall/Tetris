@@ -8,6 +8,38 @@
   </head>
   <body>
     <main class="app">
+      <header class="topbar">
+        <div class="group">
+          <label class="field">
+            <span>Speed</span>
+            <select id="speedMode">
+              <option value="lines" selected>By lines (recommended)</option>
+              <option value="time">By time (capped)</option>
+              <option value="off">Fixed</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+        </div>
+        <div class="group">
+          <button id="musicToggle" type="button" class="button">Music: On</button>
+          <label class="field">
+            <span>Music</span>
+            <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.18" />
+          </label>
+          <button id="sfxToggle" type="button" class="button">SFX: On</button>
+          <label class="field">
+            <span>SFX</span>
+            <input id="sfxVolume" type="range" min="0" max="1" step="0.01" value="0.35" />
+          </label>
+        </div>
+      </header>
       <canvas id="game" aria-label="Tetris" role="img"></canvas>
       <p class="hint">
         Keys: ← → move, ↓ soft drop, Space hard drop, Z/X rotate, C hold, P pause
@@ -19,6 +51,7 @@
     <script defer src="./src/rules.js"></script>
     <script defer src="./src/game.js"></script>
     <script defer src="./src/input.js"></script>
+    <script defer src="./src/audio.js"></script>
     <script defer src="./src/render.js"></script>
     <script defer src="./src/selftest.js"></script>
     <script defer src="./src/main.js"></script>

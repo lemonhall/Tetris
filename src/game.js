@@ -11,8 +11,9 @@
   }
 
   class Game {
-    constructor({ rng } = {}) {
+    constructor({ rng, onEvent } = {}) {
       this.rng = rng || Math.random;
+      this.onEvent = typeof onEvent === "function" ? onEvent : () => {};
       this.reset();
     }
 
@@ -37,7 +38,12 @@
 
       this._gravityAccMs = 0;
       this.active = createSpawnPiece(this._pullNextType());
-      if (Tetris.collides(this.board, this.active)) this.gameOver = true;
+      if (Tetris.collides(this.board, this.active)) {
+        this.gameOver = true;
+        this.onEvent("gameOver");
+      }
+
+      this.onEvent("restart");
     }
 
     _pullNextType() {
@@ -82,6 +88,7 @@
     togglePause() {
       if (this.gameOver) return;
       this.paused = !this.paused;
+      this.onEvent(this.paused ? "pause" : "resume");
     }
 
     hold() {
@@ -98,7 +105,11 @@
       this.holdType = result.holdType;
       this.canHold = result.canHold;
       this.active = createSpawnPiece(result.activeType);
-      if (Tetris.collides(this.board, this.active)) this.gameOver = true;
+      this.onEvent("hold");
+      if (Tetris.collides(this.board, this.active)) {
+        this.gameOver = true;
+        this.onEvent("gameOver");
+      }
     }
 
     move(dx) {
@@ -114,6 +125,7 @@
       const rotated = Tetris.tryRotate(this.board, this.active, dir);
       if (!rotated) return false;
       this.active = rotated;
+      this.onEvent("rotate", { dir });
       return true;
     }
 
@@ -122,6 +134,7 @@
       const moved = Tetris.tryMove(this.board, this.active, 0, 1);
       if (moved) {
         this.active = moved;
+        this.onEvent("softDrop");
         return true;
       }
       this._lockAndSpawn();
@@ -132,6 +145,7 @@
       if (this.paused || this.gameOver) return;
       const dist = Tetris.getDropDistance(this.board, this.active);
       this.active = { ...this.active, y: this.active.y + dist };
+      this.onEvent("hardDrop");
       this._lockAndSpawn();
     }
 
@@ -162,14 +176,19 @@
 
     _lockAndSpawn() {
       Tetris.lockPiece(this.board, this.active);
+      this.onEvent("lock");
       const cleared = Tetris.clearFullLines(this.board);
       this.board = cleared.board;
       this.lines += cleared.cleared;
       this.score += Tetris.scoreForClearedLines(cleared.cleared);
+      if (cleared.cleared) this.onEvent("lineClear", { cleared: cleared.cleared });
       this.canHold = true;
 
       this.active = createSpawnPiece(this._pullNextType());
-      if (Tetris.collides(this.board, this.active)) this.gameOver = true;
+      if (Tetris.collides(this.board, this.active)) {
+        this.gameOver = true;
+        this.onEvent("gameOver");
+      }
     }
   }
 

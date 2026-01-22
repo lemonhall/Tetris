@@ -134,8 +134,12 @@
     {
       assert(typeof Tetris.AudioEngine === "function", "AudioEngine should be defined");
       const audio = new Tetris.AudioEngine();
-      assert(typeof audio.setEnabled === "function", "AudioEngine.setEnabled exists");
-      assert(typeof audio.setVolume === "function", "AudioEngine.setVolume exists");
+      assert(typeof audio.arm === "function", "AudioEngine.arm exists");
+      assert(typeof audio.setMusicEnabled === "function", "AudioEngine.setMusicEnabled exists");
+      assert(typeof audio.setSfxEnabled === "function", "AudioEngine.setSfxEnabled exists");
+      assert(typeof audio.setMusicVolume === "function", "AudioEngine.setMusicVolume exists");
+      assert(typeof audio.setSfxVolume === "function", "AudioEngine.setSfxVolume exists");
+      assert(typeof audio.playSfx === "function", "AudioEngine.playSfx exists");
     }
 
     {
