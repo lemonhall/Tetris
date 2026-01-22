@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <canvas id="game" aria-label="Tetris" role="img"></canvas>
+      <p class="hint">
+        Keys: ← → move, ↓ soft drop, Space hard drop, Z/X rotate, C hold, P pause
+      </p>
+    </main>
+
+    <script defer src="./src/namespace.js"></script>
+    <script defer src="./src/constants.js"></script>
+    <script defer src="./src/rules.js"></script>
+    <script defer src="./src/game.js"></script>
+    <script defer src="./src/input.js"></script>
+    <script defer src="./src/render.js"></script>
+    <script defer src="./src/selftest.js"></script>
+    <script defer src="./src/main.js"></script>
+  </body>
+</html>
