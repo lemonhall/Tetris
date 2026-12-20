@@ -43,3 +43,7 @@ Browser Tetris that runs by opening `index.html` directly (no bundler, no depend
 
 - Self-tests (Node):
   - `node -e "global.window=globalThis; window.setInterval=setInterval; window.clearInterval=clearInterval; require('./src/namespace.js'); require('./src/constants.js'); require('./src/rules.js'); require('./src/game.js'); require('./src/input.js'); require('./src/audio.js'); require('./src/render.js'); require('./src/selftest.js'); console.log('selftests:', window.Tetris.runSelfTests());"`
+
+---
+
+> **License notice (2026-12-20):** this repository is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** — see [LICENSE](LICENSE). It supersedes earlier license statements in this README. Third-party components keep their original licenses. Upstream license: https://github.com/the-shop/mitnc
